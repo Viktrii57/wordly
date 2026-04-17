@@ -1,0 +1,285 @@
+/* =========================
+   1. RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   2. BODY
+========================= */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    background:  linear-gradient(135deg, #0f172a, #1e293b, #020617);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* =========================
+   3. TITLE (PLEASING + ANIMATED)
+========================= */
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+    text-align: center;
+
+    /* Fallback color (VERY IMPORTANT) */
+    color: #e2e8f0;
+
+    /* Gradient text */
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+    background-size: 200% auto;
+
+    /* Clip gradient */
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* Only make transparent if supported */
+    -webkit-text-fill-color: transparent;
+
+    /* Glow effect */
+    text-shadow: 0 0 20px rgba(129, 140, 248, 0.25);
+
+    /* Animation */
+    animation: gradientMove 4s linear infinite,
+               fadeSlideDown 1s ease;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 3px;
+    margin: 10px auto 0;
+
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+    border-radius: 10px;
+
+    animation: lineGlow 2s ease-in-out infinite alternate;
+}
+
+/* =========================
+   4. MAIN CONTAINER
+========================= */
+main {
+    width: 100%;
+    max-width: 700px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px);
+
+    border-radius: 20px;
+    padding: 30px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255,255,255,0.08);
+
+    animation: fadeIn 1s ease;
+}
+
+/* =========================
+   5. FORM
+========================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Input */
+input {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+
+    font-size: 1rem;
+    color: white;
+
+    background: rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+input:focus {
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 2px #818cf8;
+}
+
+/* Buttons */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   6. RESULT AREA
+========================= */
+#result {
+    margin-top: 20px;
+}
+
+/* =========================
+   7. CARD
+========================= */
+.card {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    animation: fadeUp 0.5s ease;
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #f8fafc;
+}
+
+.card p {
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+/* Highlight labels */
+.card strong {
+    color: #a5b4fc;
+}
+
+/* =========================
+   8. AUDIO
+========================= */
+audio {
+    margin: 10px 0;
+    width: 100%;
+    filter: invert(1) hue-rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+audio:hover {
+    transform: scale(1.02);
+}
+
+/* =========================
+   9. SUBTLE MICRO-INTERACTIONS
+========================= */
+.card:hover {
+    transform: translateY(-4px);
+    transition: 0.3s;
+}
+
+/* =========================
+   10. ANIMATIONS
+========================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineGlow {
+    from {
+        opacity: 0.4;
+        transform: scaleX(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* =========================
+   11. SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 10px;
+}
+
+/* =========================
+   12. RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
